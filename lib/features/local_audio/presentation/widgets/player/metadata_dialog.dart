@@ -286,6 +286,10 @@ class _MetadataDialogState extends State<MetadataDialog> {
       ToastMessage.showErrorMessage(
         title: S.of(context).failedToUpdateMetadata,
       );
+    } finally {
+      setState(() {
+        _isSaving = false;
+      });
     }
   }
 

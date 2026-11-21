@@ -16,7 +16,7 @@ class LyricsPage extends StatefulWidget {
   State<LyricsPage> createState() => _LyricsPageState();
 }
 
-class _LyricsPageState extends State<LyricsPage> {
+class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
   /// بعد از فراخوانی seek، هر رویدادی که داخل این پنجره‌ی زمانی از positionStream
   /// برسه، صرف‌نظر از مقدارش، "stale" در نظر گرفته میشه و نادیده گرفته میشه.
   static const Duration _seekSettleWindow = Duration(milliseconds: 450);
@@ -63,6 +63,7 @@ class _LyricsPageState extends State<LyricsPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _load();
     _position = _imp.getCurrentPosition();
     _sub = _imp.positionStream.listen((p) {
@@ -82,10 +83,32 @@ class _LyricsPageState extends State<LyricsPage> {
     _audioSub = _imp.audioChangedStream.listen(_onAudioChanged);
   }
 
-  /// وقتی آهنگ عوض میشه، هر چیزی که به ترک قبلی وابسته بود باید باطل بشه:
-  /// seek در حال انتظار، سرکوب اسکرول خودکار ناشی از اسکرول دستی قبلی،
-  /// و خود موقعیت اسکرول لیست (که مال لیریک آهنگ قبلیه و برای آهنگ جدید
-  /// معنی نداره).
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _sub?.cancel();
+    _audioSub?.cancel();
+    _scrollEndTimer?.cancel();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _lastScrolled = -1;
+      _seekDeadline = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _updateActive();
+        _scrollToIndex(_active);
+      });
+    } else if (state == AppLifecycleState.paused) {
+      _seekGen++;
+      _seekDeadline = null;
+    }
+  }
+
   void _onAudioChanged(dynamic _) {
     if (!mounted) return;
     if (_imp.getCurrentAudio!.id == currentId) return;
@@ -199,7 +222,10 @@ class _LyricsPageState extends State<LyricsPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       final ctx = _itemKeys[index].currentContext;
-      if (ctx == null) return;
+      if (!_scroll.hasClients || ctx == null) {
+        _lastScrolled = -1;
+        return;
+      }
       Scrollable.ensureVisible(
         ctx,
         duration: const Duration(milliseconds: 400),
@@ -264,15 +290,6 @@ class _LyricsPageState extends State<LyricsPage> {
         _seekDeadline = null;
       }
     }
-  }
-
-  @override
-  void dispose() {
-    _sub?.cancel();
-    _audioSub?.cancel();
-    _scrollEndTimer?.cancel();
-    _scroll.dispose();
-    super.dispose();
   }
 
   @override

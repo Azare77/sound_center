@@ -62,8 +62,12 @@ class _MetadataDialogState extends State<MetadataDialog> {
   }
 
   String normalize(String? value) {
-    final unknown = S.of(context).unknown;
-    if (value == null || value.trim().isEmpty || value.trim() == unknown) {
+    final unknown = S
+        .of(context)
+        .unknown;
+    if (value == null || value
+        .trim()
+        .isEmpty || value.trim() == unknown) {
       return '';
     }
 
@@ -124,16 +128,24 @@ class _MetadataDialogState extends State<MetadataDialog> {
       void setStep(int step) {
         switch (step) {
           case 0:
-            this.step = S.of(context).generatingAudioFingerprint;
+            this.step = S
+                .of(context)
+                .generatingAudioFingerprint;
             break;
           case 1:
-            this.step = S.of(context).lookingUpTrackOnAcoustid;
+            this.step = S
+                .of(context)
+                .lookingUpTrackOnAcoustid;
             break;
           case 2:
-            this.step = S.of(context).fetchingMetadataFromMusicbrainz;
+            this.step = S
+                .of(context)
+                .fetchingMetadataFromMusicbrainz;
             break;
           case 3:
-            this.step = S.of(context).searchingForArtwork;
+            this.step = S
+                .of(context)
+                .searchingForArtwork;
             break;
           default:
             this.step = null;
@@ -145,7 +157,9 @@ class _MetadataDialogState extends State<MetadataDialog> {
 
       if (!mounted) return;
       if (result == null) {
-        ToastMessage.showErrorMessage(title: S.of(context).noMetadata);
+        ToastMessage.showErrorMessage(title: S
+            .of(context)
+            .noMetadata);
         return;
       }
 
@@ -182,7 +196,9 @@ class _MetadataDialogState extends State<MetadataDialog> {
 
       if (!mounted) return;
       if (result == null) {
-        ToastMessage.showErrorMessage(title: S.of(context).noMetadata);
+        ToastMessage.showErrorMessage(title: S
+            .of(context)
+            .noMetadata);
         return;
       }
       updateAudio(result);
@@ -269,11 +285,16 @@ class _MetadataDialogState extends State<MetadataDialog> {
       LocalPlayerRepositoryImp().setMetadata(updatedAudio);
 
       if (!mounted) return;
-      final textStyle = ThemeManager.getThemeData(
+      final textStyle = ThemeManager
+          .getThemeData(
         ThemeManager.current,
-      ).textTheme.bodyMedium;
+      )
+          .textTheme
+          .bodyMedium;
       ToastMessage.showInfoMessage(
-        title: Text(S.of(context).metadataUpdated, style: textStyle),
+        title: Text(S
+            .of(context)
+            .metadataUpdated, style: textStyle),
       );
 
       Navigator.pop(context);
@@ -284,9 +305,12 @@ class _MetadataDialogState extends State<MetadataDialog> {
     } catch (e) {
       if (!mounted) return;
       ToastMessage.showErrorMessage(
-        title: S.of(context).failedToUpdateMetadata,
+        title: S
+            .of(context)
+            .failedToUpdateMetadata,
       );
     } finally {
+      if (!mounted) return;
       setState(() {
         _isSaving = false;
       });
@@ -359,49 +383,59 @@ class _MetadataDialogState extends State<MetadataDialog> {
                         ],
                       ),
                       _buildField(
-                        label: S.of(context).title,
+                        label: S
+                            .of(context)
+                            .title,
                         icon: Icons.music_note_outlined,
                         controller: _titleController,
                         inputType: TextInputType.name,
                         inputAction: TextInputAction.next,
                         onRestorePressed: () =>
-                            _titleController.text = originalAudio.title,
+                        _titleController.text = originalAudio.title,
                       ),
                       _buildField(
-                        label: S.of(context).artist,
+                        label: S
+                            .of(context)
+                            .artist,
                         icon: Icons.person_rounded,
                         controller: _artistController,
                         inputType: TextInputType.name,
                         inputAction: TextInputAction.next,
                         onRestorePressed: () =>
-                            _artistController.text = originalAudio.artist,
+                        _artistController.text = originalAudio.artist,
                       ),
                       _buildField(
-                        label: S.of(context).album,
+                        label: S
+                            .of(context)
+                            .album,
                         icon: Icons.album_rounded,
                         controller: _albumController,
                         inputType: TextInputType.name,
                         inputAction: TextInputAction.next,
                         onRestorePressed: () =>
-                            _albumController.text = originalAudio.album,
+                        _albumController.text = originalAudio.album,
                       ),
                       _buildField(
-                        label: S.of(context).genre,
+                        label: S
+                            .of(context)
+                            .genre,
                         icon: Icons.music_note_rounded,
                         controller: _genreController,
                         inputType: TextInputType.name,
                         inputAction: TextInputAction.next,
                         onRestorePressed: () =>
-                            _genreController.text = originalAudio.genre,
+                        _genreController.text = originalAudio.genre,
                       ),
                       _buildField(
-                        label: S.of(context).year,
+                        label: S
+                            .of(context)
+                            .year,
                         icon: Icons.calendar_month_outlined,
                         controller: _yearController,
                         inputType: TextInputType.number,
                         inputAction: TextInputAction.done,
                         onRestorePressed: () =>
-                            _yearController.text = originalAudio.year,
+                        _yearController.text = originalAudio.year,
                       ),
 
                       if (_error != null) ...[
@@ -447,7 +481,11 @@ class _MetadataDialogState extends State<MetadataDialog> {
       },
       prefixIcon: Icon(
         icon,
-        color: Theme.of(context).iconTheme.color!.withValues(alpha: 0.5),
+        color: Theme
+            .of(context)
+            .iconTheme
+            .color!
+            .withValues(alpha: 0.5),
       ),
       suffixIcon: IconButton(
         onPressed: () {
@@ -457,7 +495,11 @@ class _MetadataDialogState extends State<MetadataDialog> {
         },
         icon: Icon(
           Icons.restore_rounded,
-          color: Theme.of(context).iconTheme.color!.withValues(alpha: 0.5),
+          color: Theme
+              .of(context)
+              .iconTheme
+              .color!
+              .withValues(alpha: 0.5),
         ),
       ),
     );
@@ -481,21 +523,23 @@ class _MetadataDialogState extends State<MetadataDialog> {
                       child: Center(
                         child: _isLoadingAcoustId
                             ? Row(
-                                mainAxisSize: .min,
-                                spacing: 5,
-                                children: [
-                                  if (step != null)
-                                    Flexible(child: ScrollingText(step!)),
-                                  const SizedBox(
-                                    width: 18,
-                                    height: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  ),
-                                ],
-                              )
-                            : ScrollingText(S.of(context).searchUsingAcoustID),
+                          mainAxisSize: .min,
+                          spacing: 5,
+                          children: [
+                            if (step != null)
+                              Flexible(child: ScrollingText(step!)),
+                            const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                              ),
+                            ),
+                          ],
+                        )
+                            : ScrollingText(S
+                            .of(context)
+                            .searchUsingAcoustID),
                       ),
                     ),
                   ),
@@ -509,11 +553,13 @@ class _MetadataDialogState extends State<MetadataDialog> {
                     child: Center(
                       child: _isLoadingItunes
                           ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : ScrollingText(S.of(context).searchUsingItnues),
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                          : ScrollingText(S
+                          .of(context)
+                          .searchUsingItnues),
                     ),
                   ),
                 ),
@@ -524,11 +570,13 @@ class _MetadataDialogState extends State<MetadataDialog> {
             onPressed: _isLoading ? null : saveMetadata,
             child: _isSaving
                 ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : Text(S.of(context).save),
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+                : Text(S
+                .of(context)
+                .save),
           ),
         ],
       ),

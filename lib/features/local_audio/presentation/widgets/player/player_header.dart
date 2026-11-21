@@ -1,135 +1,114 @@
-import 'dart:async';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sound_center/features/local_audio/data/repositories/local_player_rpository_imp.dart';
-import 'package:sound_center/features/local_audio/domain/entities/audio.dart';
 import 'package:sound_center/features/local_audio/presentation/bloc/local_bloc.dart';
-import 'package:sound_center/features/local_audio/presentation/widgets/player/header_image.dart';
+import 'package:sound_center/features/local_audio/presentation/widgets/player/player_lyrics.dart';
+import 'package:sound_center/features/local_audio/presentation/widgets/player/player_slider.dart';
 import 'package:sound_center/shared/widgets/scrolling_text.dart';
 
 class PlayerHeader extends StatefulWidget {
-  const PlayerHeader({super.key});
+  const PlayerHeader({super.key, required this.index});
+
+  final int index;
 
   @override
   State<PlayerHeader> createState() => _PlayerHeaderState();
 }
 
 class _PlayerHeaderState extends State<PlayerHeader> {
-  late final PageController controller;
-  final GlobalKey _sliderKey = GlobalKey();
-  int _currentIndex = 0;
-  bool _isScrolling = false;
-  List<AudioEntity> currentPlayList = [];
-  late final LocalPlayerRepositoryImp imp;
-
-  @override
-  void initState() {
-    super.initState();
-    imp = LocalPlayerRepositoryImp();
-    controller = PageController();
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  void onScrollEnd() async {
-    _isScrolling = false;
-    await Future.delayed(Duration(milliseconds: 250));
-    if (!mounted || _isScrolling) return;
-    int page = controller.page?.round() ?? _currentIndex;
-    int change = page - _currentIndex;
-    if (change == 0) return;
-    if (imp.isShuffle()) {
-      imp.shuffleIndex += change;
-      imp.play(imp.shuffleList[imp.shuffleIndex]);
-    } else {
-      imp.index += change;
-      imp.play(imp.index);
-    }
-  }
+  final LocalPlayerRepositoryImp imp = LocalPlayerRepositoryImp();
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LocalBloc, LocalState>(
-      builder: (BuildContext context, LocalState state) {
-        AudioEntity song = imp.getCurrentAudio!;
-        currentPlayList = imp.getPlayList();
-        _currentIndex = imp.isShuffle() ? imp.shuffleIndex : imp.index;
-        _jumpToCorrectPage();
-        final slider = NotificationListener<ScrollNotification>(
-          key: _sliderKey,
-          onNotification: (ScrollNotification notification) {
-            if (notification is ScrollStartNotification) {
-              _isScrolling = true;
-            }
-            if (notification is ScrollEndNotification) {
-              onScrollEnd();
-            }
-            return false;
-          },
-          child: PageView.builder(
-            controller: controller,
-            restorationId: song.title,
-            itemCount: currentPlayList.length,
-            itemBuilder: (BuildContext context, int index) {
-              AudioEntity audio = currentPlayList[index];
-              return HeaderImage(
-                key: ValueKey((audio.id, audio.cover?.length)),
-                id: audio.id,
-                cover: audio.cover,
-              );
-            },
-          ),
-        );
-        final orientation = MediaQuery.orientationOf(context);
-        return Column(
-          spacing: 20,
-          mainAxisSize: MainAxisSize.min,
+    final int index = widget.index;
+    final size = MediaQuery.sizeOf(context);
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+
+    const double textH = 74;
+    const double gap = 20;
+    final double targetImg = isLandscape
+        ? size.height * 0.55
+        : size.width * 0.8 - 30;
+
+    return LayoutBuilder(
+      builder: (context, c) {
+        final maxH = c.maxHeight;
+        final safeH = (maxH - textH - gap).clamp(0.0, maxH);
+        final contentH = index == 0 ? targetImg.clamp(0.0, safeH) : safeH;
+        final textTop = index == 0 ? contentH + gap : maxH - textH;
+
+        return Stack(
+          clipBehavior: Clip.hardEdge,
           children: [
-            orientation == Orientation.landscape
-                ? Expanded(
-                    child: Center(
-                      child: AspectRatio(aspectRatio: 1, child: slider),
-                    ),
-                  )
-                : SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.8,
-                    height: MediaQuery.of(context).size.width * 0.8 - 30,
-                    child: slider,
-                  ),
-            ScrollingText(
-              song.title,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18),
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 350),
+              curve: Curves.easeInOutCubic,
+              top: 0,
+              left: 0,
+              right: 0,
+              height: contentH,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 350),
+                switchInCurve: Curves.easeInOutCubic,
+                switchOutCurve: Curves.easeInOutCubic,
+                layoutBuilder: (currentChild, previousChildren) => Stack(
+                  alignment: Alignment.topCenter,
+                  children: [...previousChildren, ?currentChild],
+                ),
+                transitionBuilder: (child, animation) {
+                  final slide = Tween<Offset>(
+                    begin: const Offset(0, 0.1),
+                    end: Offset.zero,
+                  ).animate(animation);
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(position: slide, child: child),
+                  );
+                },
+                child: index == 0
+                    ? const PlayerSlider(key: ValueKey('header'))
+                    : const LyricsPage(key: ValueKey('lyrics')),
+              ),
             ),
-            ScrollingText(
-              song.artist,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18),
+            AnimatedPositioned(
+              duration: const Duration(milliseconds: 350),
+              curve: Curves.easeInOutCubic,
+              top: textTop,
+              left: 16,
+              right: 16,
+              child: IgnorePointer(
+                ignoring: index != 0,
+                child: SizedBox(
+                  height: textH,
+                  child: BlocBuilder<LocalBloc, LocalState>(
+                    builder: (BuildContext context, LocalState state) {
+                      final song = imp.getCurrentAudio!;
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 20,
+                        children: [
+                          ScrollingText(
+                            song.title,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 18),
+                          ),
+                          ScrollingText(
+                            song.artist,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(fontSize: 18),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
             ),
           ],
         );
       },
     );
-  }
-
-  void _jumpToCorrectPage() {
-    if (controller.hasClients) {
-      _isScrolling = true;
-      controller.jumpToPage(_currentIndex);
-      _isScrolling = false;
-      return;
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (controller.hasClients) {
-        _isScrolling = true;
-        controller.jumpToPage(_currentIndex);
-        _isScrolling = false;
-      }
-    });
   }
 }

@@ -10,11 +10,13 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sound_center/core/util/audio/audio_util.dart';
 import 'package:sound_center/database/drift/database.dart';
 import 'package:sound_center/database/shared_preferences/loca_order_storage.dart';
+import 'package:sound_center/features/local_audio/data/repositories/lyrics/lyrics_service.dart';
 import 'package:sound_center/features/local_audio/data/repositories/metadata/acoust_id.dart';
 import 'package:sound_center/features/local_audio/data/repositories/metadata/channel.dart';
 import 'package:sound_center/features/local_audio/data/repositories/metadata/finger_print.dart';
 import 'package:sound_center/features/local_audio/domain/entities/audio.dart';
 import 'package:sound_center/features/local_audio/domain/entities/local_play_list.dart';
+import 'package:sound_center/features/local_audio/domain/entities/lyrics.dart';
 import 'package:sound_center/features/local_audio/domain/repositories/audio_repository.dart';
 
 abstract class AudioRepositoryImp implements AudioRepository {
@@ -517,6 +519,18 @@ abstract class AudioRepositoryImp implements AudioRepository {
         await tempFile.delete();
       }
     }
+  }
+
+  final lyricsService = LyricsService();
+
+  Future<Lyrics?> getLyrics({
+    required String title,
+    required String artist,
+    String? album,
+    int? duration,
+  }) async {
+    final res = await lyricsService.getLyrics(title, artist, album, duration);
+    return res;
   }
 }
 

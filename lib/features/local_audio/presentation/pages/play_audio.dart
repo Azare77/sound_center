@@ -6,16 +6,25 @@ import 'package:sound_center/features/local_audio/presentation/widgets/player/pl
 import 'package:sound_center/features/local_audio/presentation/widgets/player/player_ops.dart';
 import 'package:sound_center/shared/widgets/player/player_page.dart';
 
-class PlayAudio extends StatelessWidget {
+class PlayAudio extends StatefulWidget {
   const PlayAudio({super.key});
+
+  @override
+  State<PlayAudio> createState() => _PlayAudioState();
+}
+
+class _PlayAudioState extends State<PlayAudio> {
+  int _index = 0;
+
+  void changeHeader() => setState(() => _index = _index == 0 ? 1 : 0);
 
   @override
   Widget build(BuildContext context) {
     return PlayerPage(
-      backgroundImage: LocalBackgroundImage(),
-      playerOps: PlayerOps(),
-      header: PlayerHeader(),
-      navigation: PlayerNavigation(),
+      backgroundImage: const LocalBackgroundImage(),
+      playerOps: const PlayerOps(),
+      header: PlayerHeader(index: _index),
+      navigation: PlayerNavigation(changeHeader: changeHeader),
       playerRepository: LocalPlayerRepositoryImp(),
     );
   }

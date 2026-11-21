@@ -12,7 +12,9 @@ import 'package:sound_center/shared/widgets/media_controller_button.dart';
 import 'package:sound_center/shared/widgets/player/play_pause_button.dart';
 
 class PlayerNavigation extends StatefulWidget {
-  const PlayerNavigation({super.key});
+  const PlayerNavigation({super.key, required this.changeHeader});
+
+  final Function changeHeader;
 
   @override
   State<PlayerNavigation> createState() => _PlayerNavigationState();
@@ -87,6 +89,12 @@ class _PlayerNavigationState extends State<PlayerNavigation> {
           spacing: 5,
           mainAxisSize: .min,
           children: [
+            IconButton(
+              onPressed: () {
+                widget.changeHeader.call();
+              },
+              icon: Icon(Icons.lyrics_rounded),
+            ),
             IconButton(
               onPressed: () {
                 LocalEvent event;

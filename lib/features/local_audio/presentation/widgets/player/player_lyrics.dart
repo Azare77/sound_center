@@ -37,6 +37,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
 
   bool _loading = true;
   bool _synced = false;
+  bool _instrumental = false;
   int? currentId;
 
   int _seekGen = 0;
@@ -128,6 +129,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
     currentId = audio.id;
     setState(() {
       _loading = true;
+      _instrumental = false;
       _lines = [];
       _itemKeys = [];
       _active = -1;
@@ -135,13 +137,8 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
     });
 
     try {
-      final lyrics = await _service.getLyrics(
-        title: audio.title,
-        artist: audio.artist,
-        album: audio.album,
-        duration: audio.duration ~/ 1000,
-        force: force,
-      );
+      Lyrics? lyrics = await _service.getCachedLyrics(audio.id);
+      lyrics ??= await _service.getLyrics(audio, force);
       if (!mounted) return;
       if (lyrics == null) {
         final metadata = readMetadata(File(audio.path));
@@ -161,6 +158,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
         _synced = false;
       } else {
         _lines = [];
+        _instrumental = lyrics.instrumental;
         _synced = false;
       }
 
@@ -283,8 +281,18 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
     if (_loading) {
       return Loading(color: iconColor);
     }
-    if (_lines.isEmpty) {
-      return _emptyState(Icons.lyrics_outlined, S.of(context).lyricsNotFound);
+    if (_lines.isEmpty && !_instrumental) {
+      return _emptyState(
+        Icons.lyrics_outlined,
+        S.of(context).lyricsNotFound,
+        true,
+      );
+    } else if (_instrumental) {
+      return _emptyState(
+        Icons.music_note_rounded,
+        S.of(context).instrumental,
+        false,
+      );
     }
     return NotificationListener<ScrollNotification>(
       onNotification: _onScrollNotification,
@@ -334,7 +342,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
     );
   }
 
-  Widget _emptyState(IconData icon, String title) {
+  Widget _emptyState(IconData icon, String title, bool showButton) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -347,10 +355,11 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
               title,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
             ),
-            ElevatedButton(
-              onPressed: () => _load(force: true),
-              child: Text(S.of(context).tryAgain),
-            ),
+            if (showButton)
+              ElevatedButton(
+                onPressed: () => _load(force: true),
+                child: Text(S.of(context).tryAgain),
+              ),
           ],
         ),
       ),

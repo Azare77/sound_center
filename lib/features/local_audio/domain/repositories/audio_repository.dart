@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sound_center/features/local_audio/domain/entities/audio.dart';
 import 'package:sound_center/features/local_audio/domain/entities/local_play_list.dart';
+import 'package:sound_center/features/local_audio/domain/entities/lyrics.dart';
 import 'package:sound_center/generated/l10n.dart';
 
 enum AudioColumns { id, createdAt, title, artist, album, duration }
@@ -67,4 +68,10 @@ abstract class AudioRepository {
   );
 
   Future<bool> removeFromPlaylist(int playlistId, int itemId);
+
+  Future<bool> saveLyric({required int audioId, required Lyrics lyrics});
+
+  Future<Lyrics?> getCachedLyrics(int audioId);
+
+  Future<void> cleanupLyrics(List<AudioEntity> audios);
 }

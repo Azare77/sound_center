@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+
 // ignore: depend_on_referenced_packages
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -9,6 +10,7 @@ import 'package:sound_center/core/constants/constants.dart';
 
 import 'cloud/cloud_history.dart';
 import 'local/favorite.dart';
+import 'local/lyrics.dart';
 import 'local/playlist.dart';
 import 'podcast/download.dart';
 import 'podcast/subscription.dart';
@@ -25,6 +27,7 @@ part 'database.g.dart';
     StreamSubscriptionTable,
     CloudHistoryTable,
     FavoriteTable,
+    LyricsTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -35,7 +38,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase._internal() : super(_openConnectionSync());
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +75,9 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(favoriteTable);
         await m.createTable(playlistTable);
         await m.createTable(playlistItemTable);
+      }
+      if (from < 6) {
+        await m.createTable(lyricsTable);
       }
     },
   );

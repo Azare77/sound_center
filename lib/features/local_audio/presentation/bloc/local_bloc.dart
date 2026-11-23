@@ -43,6 +43,7 @@ class LocalBloc extends Bloc<LocalEvent, LocalState> {
       emit(state.copyWith(LocalAudioStatus(audios: audios)));
       add(GetFavorites());
       add(GetPlaylists());
+      getAudioUseCase.cleanupLyrics(audios);
     });
     on<PlayAudio>((event, emit) async {
       player.setPlayList(event.audios);

@@ -1,4 +1,8 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sound_center/database/drift/database.dart';
 
 class Lyrics {
   final int id;
@@ -83,27 +87,29 @@ class Lyrics {
     );
   }
 
-  // LyricsCacheCompanion toDrift() {
-  //   return LyricsCacheCompanion.insert(
-  //     id: id,
-  //     data: jsonEncode({
-  //       'id': id,
-  //       'title': title,
-  //       'artist': artist,
-  //       'album': album,
-  //       'duration': duration,
-  //       'instrumental': instrumental,
-  //       'hasWordSync': hasWordSync,
-  //       'plainLyrics': plainLyrics,
-  //       'syncedLyrics': syncedLyrics,
-  //       'lyricsFile': lyricsFile,
-  //     }),
-  //   );
-  // }
-  //
-  // factory Lyrics.fromDrift(LyricsCacheData data) {
-  //   return Lyrics.fromJson(jsonDecode(data.data) as Map<String, dynamic>);
-  // }
+  LyricsTableCompanion toDrift(int audioId) {
+    return LyricsTableCompanion(
+      audioId: Value(audioId),
+      lyrics: Value(
+        jsonEncode({
+          'id': id,
+          'title': title,
+          'artist': artist,
+          'album': album,
+          'duration': duration,
+          'instrumental': instrumental,
+          'hasWordSync': hasWordSync,
+          'plainLyrics': plainLyrics,
+          'syncedLyrics': syncedLyrics,
+          'lyricsFile': lyricsFile,
+        }),
+      ),
+    );
+  }
+
+  factory Lyrics.fromDrift(LyricsTableData data) {
+    return Lyrics.fromJson(jsonDecode(data.lyrics) as Map<String, dynamic>);
+  }
 }
 
 class LyricLine {

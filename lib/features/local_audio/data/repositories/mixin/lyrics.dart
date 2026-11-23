@@ -7,26 +7,46 @@ mixin LyricsOperations {
   final AppDatabase database = AppDatabase();
   final LyricsService _service = LyricsService();
 
-  Future<Lyrics?> getLyrics({
-    required AudioEntity audio,
-    bool force = false,
-  }) async {
-    return await _service.getLyrics(
+  Future<Lyrics?> getLyrics(AudioEntity audio, bool force) async {
+    final lyrics = await _service.getLyrics(
       audio.title,
       audio.artist,
       audio.album,
       audio.duration ~/ 1000,
       force,
     );
+    if (lyrics != null) await saveLyric(audioId: audio.id, lyrics: lyrics);
+    return lyrics;
   }
 
-  Future<bool> saveLyric({required int audioId, required Lyrics lyric}) async {
+  Future<bool> saveLyric({required int audioId, required Lyrics lyrics}) async {
+    await database
+        .into(database.lyricsTable)
+        .insertOnConflictUpdate(lyrics.toDrift(audioId));
     return true;
   }
 
-  Future<Lyrics?> getLyric(int audioId) async {
-    return null;
+  Future<Lyrics?> getCachedLyrics(int audioId) async {
+    final row = await (database.select(
+      database.lyricsTable,
+    )..where((t) => t.audioId.equals(audioId))).getSingleOrNull();
+
+    final lyrics = row == null ? null : Lyrics.fromDrift(row);
+    return lyrics;
   }
 
-  Future<void> cleanupLyrics(List<AudioEntity> audios) async {}
+  Future<void> cleanupLyrics(List<AudioEntity> audios) async {
+    final existingAudioIds = audios.map((audio) => audio.id).toSet();
+
+    await database.transaction(() async {
+      if (existingAudioIds.isEmpty) {
+        await database.delete(database.lyricsTable).go();
+        return;
+      }
+
+      await (database.delete(
+        database.lyricsTable,
+      )..where((t) => t.audioId.isNotIn(existingAudioIds))).go();
+    });
+  }
 }

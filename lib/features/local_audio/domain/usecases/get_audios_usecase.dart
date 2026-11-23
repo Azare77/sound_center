@@ -80,4 +80,8 @@ class GetAudioUseCase implements UseCase {
   Future<bool> unfave(int audioId) async {
     return await _audioRepository.unfaveAudio(audioId);
   }
+
+  Future<void> cleanupLyrics(List<AudioEntity> audios) async {
+    return await _audioRepository.cleanupLyrics(audios);
+  }
 }

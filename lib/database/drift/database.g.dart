@@ -3307,6 +3307,303 @@ class FavoriteTableCompanion extends UpdateCompanion<FavoriteTableData> {
   }
 }
 
+class $LyricsTableTable extends LyricsTable
+    with TableInfo<$LyricsTableTable, LyricsTableData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LyricsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _audioIdMeta = const VerificationMeta(
+    'audioId',
+  );
+  @override
+  late final GeneratedColumn<int> audioId = GeneratedColumn<int>(
+    'audio_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _lyricsMeta = const VerificationMeta('lyrics');
+  @override
+  late final GeneratedColumn<String> lyrics = GeneratedColumn<String>(
+    'lyrics',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, createdAt, audioId, lyrics];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'lyrics_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LyricsTableData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('audio_id')) {
+      context.handle(
+        _audioIdMeta,
+        audioId.isAcceptableOrUnknown(data['audio_id']!, _audioIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_audioIdMeta);
+    }
+    if (data.containsKey('lyrics')) {
+      context.handle(
+        _lyricsMeta,
+        lyrics.isAcceptableOrUnknown(data['lyrics']!, _lyricsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lyricsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LyricsTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LyricsTableData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      audioId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}audio_id'],
+      )!,
+      lyrics: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lyrics'],
+      )!,
+    );
+  }
+
+  @override
+  $LyricsTableTable createAlias(String alias) {
+    return $LyricsTableTable(attachedDatabase, alias);
+  }
+}
+
+class LyricsTableData extends DataClass implements Insertable<LyricsTableData> {
+  final int id;
+  final DateTime createdAt;
+  final int audioId;
+  final String lyrics;
+  const LyricsTableData({
+    required this.id,
+    required this.createdAt,
+    required this.audioId,
+    required this.lyrics,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['audio_id'] = Variable<int>(audioId);
+    map['lyrics'] = Variable<String>(lyrics);
+    return map;
+  }
+
+  LyricsTableCompanion toCompanion(bool nullToAbsent) {
+    return LyricsTableCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      audioId: Value(audioId),
+      lyrics: Value(lyrics),
+    );
+  }
+
+  factory LyricsTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LyricsTableData(
+      id: serializer.fromJson<int>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      audioId: serializer.fromJson<int>(json['audioId']),
+      lyrics: serializer.fromJson<String>(json['lyrics']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'audioId': serializer.toJson<int>(audioId),
+      'lyrics': serializer.toJson<String>(lyrics),
+    };
+  }
+
+  LyricsTableData copyWith({
+    int? id,
+    DateTime? createdAt,
+    int? audioId,
+    String? lyrics,
+  }) => LyricsTableData(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    audioId: audioId ?? this.audioId,
+    lyrics: lyrics ?? this.lyrics,
+  );
+  LyricsTableData copyWithCompanion(LyricsTableCompanion data) {
+    return LyricsTableData(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      audioId: data.audioId.present ? data.audioId.value : this.audioId,
+      lyrics: data.lyrics.present ? data.lyrics.value : this.lyrics,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LyricsTableData(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('audioId: $audioId, ')
+          ..write('lyrics: $lyrics')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, createdAt, audioId, lyrics);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LyricsTableData &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.audioId == this.audioId &&
+          other.lyrics == this.lyrics);
+}
+
+class LyricsTableCompanion extends UpdateCompanion<LyricsTableData> {
+  final Value<int> id;
+  final Value<DateTime> createdAt;
+  final Value<int> audioId;
+  final Value<String> lyrics;
+  const LyricsTableCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.audioId = const Value.absent(),
+    this.lyrics = const Value.absent(),
+  });
+  LyricsTableCompanion.insert({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    required int audioId,
+    required String lyrics,
+  }) : audioId = Value(audioId),
+       lyrics = Value(lyrics);
+  static Insertable<LyricsTableData> custom({
+    Expression<int>? id,
+    Expression<DateTime>? createdAt,
+    Expression<int>? audioId,
+    Expression<String>? lyrics,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (audioId != null) 'audio_id': audioId,
+      if (lyrics != null) 'lyrics': lyrics,
+    });
+  }
+
+  LyricsTableCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? createdAt,
+    Value<int>? audioId,
+    Value<String>? lyrics,
+  }) {
+    return LyricsTableCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      audioId: audioId ?? this.audioId,
+      lyrics: lyrics ?? this.lyrics,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (audioId.present) {
+      map['audio_id'] = Variable<int>(audioId.value);
+    }
+    if (lyrics.present) {
+      map['lyrics'] = Variable<String>(lyrics.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LyricsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('audioId: $audioId, ')
+          ..write('lyrics: $lyrics')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3321,6 +3618,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $CloudHistoryTableTable cloudHistoryTable =
       $CloudHistoryTableTable(this);
   late final $FavoriteTableTable favoriteTable = $FavoriteTableTable(this);
+  late final $LyricsTableTable lyricsTable = $LyricsTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3333,6 +3631,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     streamSubscriptionTable,
     cloudHistoryTable,
     favoriteTable,
+    lyricsTable,
   ];
 }
 
@@ -5396,6 +5695,190 @@ typedef $$FavoriteTableTableProcessedTableManager =
       FavoriteTableData,
       PrefetchHooks Function()
     >;
+typedef $$LyricsTableTableCreateCompanionBuilder =
+    LyricsTableCompanion Function({
+      Value<int> id,
+      Value<DateTime> createdAt,
+      required int audioId,
+      required String lyrics,
+    });
+typedef $$LyricsTableTableUpdateCompanionBuilder =
+    LyricsTableCompanion Function({
+      Value<int> id,
+      Value<DateTime> createdAt,
+      Value<int> audioId,
+      Value<String> lyrics,
+    });
+
+class $$LyricsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $LyricsTableTable> {
+  $$LyricsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get audioId => $composableBuilder(
+    column: $table.audioId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lyrics => $composableBuilder(
+    column: $table.lyrics,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LyricsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $LyricsTableTable> {
+  $$LyricsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get audioId => $composableBuilder(
+    column: $table.audioId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lyrics => $composableBuilder(
+    column: $table.lyrics,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LyricsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LyricsTableTable> {
+  $$LyricsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get audioId =>
+      $composableBuilder(column: $table.audioId, builder: (column) => column);
+
+  GeneratedColumn<String> get lyrics =>
+      $composableBuilder(column: $table.lyrics, builder: (column) => column);
+}
+
+class $$LyricsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LyricsTableTable,
+          LyricsTableData,
+          $$LyricsTableTableFilterComposer,
+          $$LyricsTableTableOrderingComposer,
+          $$LyricsTableTableAnnotationComposer,
+          $$LyricsTableTableCreateCompanionBuilder,
+          $$LyricsTableTableUpdateCompanionBuilder,
+          (
+            LyricsTableData,
+            BaseReferences<_$AppDatabase, $LyricsTableTable, LyricsTableData>,
+          ),
+          LyricsTableData,
+          PrefetchHooks Function()
+        > {
+  $$LyricsTableTableTableManager(_$AppDatabase db, $LyricsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LyricsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LyricsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LyricsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> audioId = const Value.absent(),
+                Value<String> lyrics = const Value.absent(),
+              }) => LyricsTableCompanion(
+                id: id,
+                createdAt: createdAt,
+                audioId: audioId,
+                lyrics: lyrics,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                required int audioId,
+                required String lyrics,
+              }) => LyricsTableCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                audioId: audioId,
+                lyrics: lyrics,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LyricsTableTable, LyricsTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LyricsTableTable,
+                    LyricsTableData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LyricsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LyricsTableTable,
+      LyricsTableData,
+      $$LyricsTableTableFilterComposer,
+      $$LyricsTableTableOrderingComposer,
+      $$LyricsTableTableAnnotationComposer,
+      $$LyricsTableTableCreateCompanionBuilder,
+      $$LyricsTableTableUpdateCompanionBuilder,
+      (
+        LyricsTableData,
+        BaseReferences<_$AppDatabase, $LyricsTableTable, LyricsTableData>,
+      ),
+      LyricsTableData,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -5417,4 +5900,6 @@ class $AppDatabaseManager {
       $$CloudHistoryTableTableTableManager(_db, _db.cloudHistoryTable);
   $$FavoriteTableTableTableManager get favoriteTable =>
       $$FavoriteTableTableTableManager(_db, _db.favoriteTable);
+  $$LyricsTableTableTableManager get lyricsTable =>
+      $$LyricsTableTableTableManager(_db, _db.lyricsTable);
 }

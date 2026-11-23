@@ -3,11 +3,11 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:sound_center/features/local_audio/data/model/audio_metadata.dart';
 import 'package:sound_center/features/local_audio/data/model/itunes_track.dart';
-import 'package:sound_center/features/local_audio/data/repositories/metadata/metadata_parser.dart';
-import 'package:sound_center/features/local_audio/data/repositories/metadata/services/acoustid_service.dart';
-import 'package:sound_center/features/local_audio/data/repositories/metadata/services/cover_art_service.dart';
-import 'package:sound_center/features/local_audio/data/repositories/metadata/services/itunes_service.dart';
-import 'package:sound_center/features/local_audio/data/repositories/metadata/services/musicbrainz_service.dart';
+import 'package:sound_center/features/local_audio/data/repositories/mixin/metadata/metadata_parser.dart';
+import 'package:sound_center/features/local_audio/data/repositories/mixin/metadata/services/acoustid_service.dart';
+import 'package:sound_center/features/local_audio/data/repositories/mixin/metadata/services/cover_art_service.dart';
+import 'package:sound_center/features/local_audio/data/repositories/mixin/metadata/services/itunes_service.dart';
+import 'package:sound_center/features/local_audio/data/repositories/mixin/metadata/services/musicbrainz_service.dart';
 
 class AcoustId {
   final AcoustIdService _acoustIdService;
@@ -336,16 +336,14 @@ class AcoustId {
     }
   }
 
+  final ItunesService _itunesService = ItunesService();
+
   Future<AudioMetadata?> lookupItunesMetadata(
     String? title,
     String? artist,
     String? album,
   ) async {
-    ItunesTrack? track = await ItunesService().checkItunes(
-      title,
-      artist,
-      album,
-    );
+    ItunesTrack? track = await _itunesService.checkItunes(title, artist, album);
     if (track == null) return null;
     AudioMetadata metadata = AudioMetadata();
     metadata.title = track.trackName;

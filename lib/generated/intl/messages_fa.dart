@@ -111,7 +111,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "host": MessageLookupByLibrary.simpleMessage("هاست"),
     "iconColor": MessageLookupByLibrary.simpleMessage("آیکون"),
     "importData": MessageLookupByLibrary.simpleMessage("وارد کردن داده‌ها"),
-    "instrumental": MessageLookupByLibrary.simpleMessage("Instrumental"),
+    "instrumental": MessageLookupByLibrary.simpleMessage("بی‌کلام"),
     "language": MessageLookupByLibrary.simpleMessage("زبان"),
     "latestFirst": MessageLookupByLibrary.simpleMessage("جدید ترین"),
     "light": MessageLookupByLibrary.simpleMessage("روشن"),

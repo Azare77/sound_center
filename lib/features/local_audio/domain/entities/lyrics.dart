@@ -82,6 +82,28 @@ class Lyrics {
           [],
     );
   }
+
+  // LyricsCacheCompanion toDrift() {
+  //   return LyricsCacheCompanion.insert(
+  //     id: id,
+  //     data: jsonEncode({
+  //       'id': id,
+  //       'title': title,
+  //       'artist': artist,
+  //       'album': album,
+  //       'duration': duration,
+  //       'instrumental': instrumental,
+  //       'hasWordSync': hasWordSync,
+  //       'plainLyrics': plainLyrics,
+  //       'syncedLyrics': syncedLyrics,
+  //       'lyricsFile': lyricsFile,
+  //     }),
+  //   );
+  // }
+  //
+  // factory Lyrics.fromDrift(LyricsCacheData data) {
+  //   return Lyrics.fromJson(jsonDecode(data.data) as Map<String, dynamic>);
+  // }
 }
 
 class LyricLine {

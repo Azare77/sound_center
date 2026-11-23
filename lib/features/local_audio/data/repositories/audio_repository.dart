@@ -528,8 +528,15 @@ abstract class AudioRepositoryImp implements AudioRepository {
     required String artist,
     String? album,
     int? duration,
+    bool force = false,
   }) async {
-    final res = await lyricsService.getLyrics(title, artist, album, duration);
+    final res = await lyricsService.getLyrics(
+      title,
+      artist,
+      album,
+      duration,
+      force,
+    );
     return res;
   }
 }

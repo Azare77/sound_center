@@ -123,7 +123,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
     _load();
   }
 
-  Future<void> _load() async {
+  Future<void> _load({bool force = false}) async {
     final audio = _imp.getCurrentAudio!;
     currentId = audio.id;
     setState(() {
@@ -140,6 +140,7 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
         artist: audio.artist,
         album: audio.album,
         duration: audio.duration ~/ 1000,
+        force: force,
       );
       if (!mounted) return;
       if (lyrics == null) {
@@ -345,6 +346,10 @@ class _LyricsPageState extends State<LyricsPage> with WidgetsBindingObserver {
             Text(
               title,
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w500),
+            ),
+            ElevatedButton(
+              onPressed: () => _load(force: true),
+              child: Text(S.of(context).tryAgain),
             ),
           ],
         ),

@@ -130,5 +130,6 @@
   "lookingUpTrackOnAcoustid": "جستوجوی آهنگ در AcoustID",
   "fetchingMetadataFromMusicbrainz": "دریافت اطلاعات آهنگ از MusicBrainz",
   "searchingForArtwork": " جستوجوی کاور آهنگ",
-  "lyricsNotFound": "متن آهنگ پیدا نشد"
+  "lyricsNotFound": "متن آهنگ پیدا نشد",
+  "tryAgain": "تلاش مجدد"
 }

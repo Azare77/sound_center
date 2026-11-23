@@ -201,6 +201,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "title": MessageLookupByLibrary.simpleMessage("عنوان"),
     "trackNumber": MessageLookupByLibrary.simpleMessage("شماره قطعه"),
     "tracks": MessageLookupByLibrary.simpleMessage("آهنگ‌ها"),
+    "tryAgain": MessageLookupByLibrary.simpleMessage("تلاش مجدد"),
     "unknown": MessageLookupByLibrary.simpleMessage("نامشخص"),
     "unsubscribe": MessageLookupByLibrary.simpleMessage("لغو اشتراک"),
     "updateNow": MessageLookupByLibrary.simpleMessage("به‌روزرسانی"),

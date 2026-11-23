@@ -51,9 +51,10 @@ class LyricsService {
     String artist,
     String? album,
     int? duration,
+    bool force,
   ) async {
     String key = '$title-$artist-$album-$duration';
-    if (_lyrics.containsKey(key)) return _lyrics[key];
+    if (_lyrics.containsKey(key) && !force) return _lyrics[key];
 
     try {
       final uri = Uri.parse('$_baseUrl/get').replace(

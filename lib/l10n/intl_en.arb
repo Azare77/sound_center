@@ -130,5 +130,6 @@
   "lookingUpTrackOnAcoustid": "Looking up track on AcoustID",
   "fetchingMetadataFromMusicbrainz": "Fetching metadata from MusicBrainz",
   "searchingForArtwork": "Searching for artwork",
-  "lyricsNotFound": "Lyrics not found"
+  "lyricsNotFound": "Lyrics not found",
+  "tryAgain": "Try Again"
 }

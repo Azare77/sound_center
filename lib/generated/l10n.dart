@@ -958,6 +958,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Lyrics not found`
+  String get lyricsNotFound {
+    return Intl.message(
+      'Lyrics not found',
+      name: 'lyricsNotFound',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

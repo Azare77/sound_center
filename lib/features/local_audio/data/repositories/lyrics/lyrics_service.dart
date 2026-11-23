@@ -52,32 +52,38 @@ class LyricsService {
     String? album,
     int? duration,
   ) async {
-    String key = '$title-$artist-$duration';
+    String key = '$title-$artist-$album-$duration';
     if (_lyrics.containsKey(key)) return _lyrics[key];
 
-    final uri = Uri.parse('$_baseUrl/get').replace(
-      queryParameters: {
-        'track_name': title,
-        'artist_name': artist,
-        if (album != null && album.isNotEmpty) 'album_name': album,
-        if (duration != null && duration > 0) 'duration': duration.toString(),
-      },
-    );
+    try {
+      final uri = Uri.parse('$_baseUrl/get').replace(
+        queryParameters: {
+          'track_name': title,
+          'artist_name': artist,
+          if (album != null && album.isNotEmpty) 'album_name': album,
+          if (duration != null && duration > 0) 'duration': duration.toString(),
+        },
+      );
 
-    final response = await http.get(uri, headers: _headers);
+      final response = await http.get(uri, headers: _headers);
 
-    if (response.statusCode == 404) {
-      _lyrics[key] = null;
+      if (response.statusCode == 404) {
+        _lyrics[key] = null;
+        return null;
+      }
+
+      if (response.statusCode != 200) {
+        debugPrint('Lyrics request failed: ${response.statusCode}');
+        return null;
+      }
+      final result = Lyrics.fromJson(
+        jsonDecode(utf8.decode(response.bodyBytes)),
+      );
+      _lyrics[key] = result;
+      return result;
+    } catch (_) {
       return null;
     }
-
-    if (response.statusCode != 200) {
-      debugPrint('Lyrics request failed: ${response.statusCode}');
-      return null;
-    }
-    final result = Lyrics.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
-    _lyrics[key] = result;
-    return result;
   }
 
   /// Get lyrics by ID

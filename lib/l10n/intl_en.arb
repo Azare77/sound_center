@@ -129,5 +129,6 @@
   "generatingAudioFingerprint": "Generating audio fingerprint",
   "lookingUpTrackOnAcoustid": "Looking up track on AcoustID",
   "fetchingMetadataFromMusicbrainz": "Fetching metadata from MusicBrainz",
-  "searchingForArtwork": "Searching for artwork"
+  "searchingForArtwork": "Searching for artwork",
+  "lyricsNotFound": "Lyrics not found"
 }

@@ -128,6 +128,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lookingUpTrackOnAcoustid": MessageLookupByLibrary.simpleMessage(
       "Looking up track on AcoustID",
     ),
+    "lyricsNotFound": MessageLookupByLibrary.simpleMessage("Lyrics not found"),
     "metadataUpdated": MessageLookupByLibrary.simpleMessage(
       "Metadata updated successfully",
     ),

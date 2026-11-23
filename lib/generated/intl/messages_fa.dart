@@ -126,6 +126,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "lookingUpTrackOnAcoustid": MessageLookupByLibrary.simpleMessage(
       "جستوجوی آهنگ در AcoustID",
     ),
+    "lyricsNotFound": MessageLookupByLibrary.simpleMessage("متن آهنگ پیدا نشد"),
     "metadataUpdated": MessageLookupByLibrary.simpleMessage(
       "اطلاعات متادیتا با موفقیت به‌روزرسانی شد",
     ),

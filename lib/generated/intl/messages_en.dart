@@ -113,6 +113,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "host": MessageLookupByLibrary.simpleMessage("Host"),
     "iconColor": MessageLookupByLibrary.simpleMessage("Icon"),
     "importData": MessageLookupByLibrary.simpleMessage("Import Data"),
+    "instrumental": MessageLookupByLibrary.simpleMessage("Instrumental"),
     "language": MessageLookupByLibrary.simpleMessage("Language"),
     "latestFirst": MessageLookupByLibrary.simpleMessage("Latest First"),
     "light": MessageLookupByLibrary.simpleMessage("Light"),

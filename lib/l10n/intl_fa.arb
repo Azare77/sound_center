@@ -131,5 +131,6 @@
   "fetchingMetadataFromMusicbrainz": "دریافت اطلاعات آهنگ از MusicBrainz",
   "searchingForArtwork": " جستوجوی کاور آهنگ",
   "lyricsNotFound": "متن آهنگ پیدا نشد",
-  "tryAgain": "تلاش مجدد"
+  "tryAgain": "تلاش مجدد",
+  "instrumental": "بی‌کلام"
 }

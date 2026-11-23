@@ -973,6 +973,16 @@ class S {
   String get tryAgain {
     return Intl.message('Try Again', name: 'tryAgain', desc: '', args: []);
   }
+
+  /// `Instrumental`
+  String get instrumental {
+    return Intl.message(
+      'Instrumental',
+      name: 'instrumental',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

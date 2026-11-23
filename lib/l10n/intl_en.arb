@@ -131,5 +131,6 @@
   "fetchingMetadataFromMusicbrainz": "Fetching metadata from MusicBrainz",
   "searchingForArtwork": "Searching for artwork",
   "lyricsNotFound": "Lyrics not found",
-  "tryAgain": "Try Again"
+  "tryAgain": "Try Again",
+  "instrumental": "Instrumental"
 }

@@ -46,6 +46,7 @@ class LyricsService {
   }
 
   /// Get best matching lyrics
+
   Future<Lyrics?> getLyrics(
     String title,
     String artist,
@@ -53,36 +54,48 @@ class LyricsService {
     int? duration,
     bool force,
   ) async {
-    String key = '$title-$artist-$album-$duration';
-    if (_lyrics.containsKey(key) && !force) return _lyrics[key];
+    final key = '$title-$artist-$album-$duration';
 
-    try {
+    if (_lyrics.containsKey(key) && !force) {
+      return _lyrics[key];
+    }
+
+    Future<Lyrics?> fetch(int? seconds) async {
       final uri = Uri.parse('$_baseUrl/get').replace(
         queryParameters: {
           'track_name': title,
           'artist_name': artist,
           if (album != null && album.isNotEmpty) 'album_name': album,
-          if (duration != null && duration > 0) 'duration': duration.toString(),
+          if (seconds != null && seconds > 0) 'duration': seconds.toString(),
         },
       );
 
       final response = await http.get(uri, headers: _headers);
 
-      if (response.statusCode == 404) {
-        _lyrics[key] = null;
-        return null;
-      }
+      if (response.statusCode == 404) return null;
 
       if (response.statusCode != 200) {
         debugPrint('Lyrics request failed: ${response.statusCode}');
         return null;
       }
-      final result = Lyrics.fromJson(
-        jsonDecode(utf8.decode(response.bodyBytes)),
-      );
+
+      return Lyrics.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
+    }
+
+    // TODO: remove this margin after fix by LRCLIB
+    try {
+      var result = await fetch(duration);
+
+      if (result == null && duration != null && duration > 0) {
+        result = await fetch(duration + 1);
+      }
+      if (result == null && duration != null && duration > 1) {
+        result = await fetch(duration - 1);
+      }
       _lyrics[key] = result;
       return result;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('Lyrics request error: $e');
       return null;
     }
   }

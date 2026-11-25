@@ -35,6 +35,12 @@ mixin LyricsOperations {
     return lyrics;
   }
 
+  Future<void> deleteCachedLyrics(int audioId) async {
+    await (database.delete(
+      database.lyricsTable,
+    )..where((t) => t.audioId.equals(audioId))).go();
+  }
+
   Future<void> cleanupLyrics(List<AudioEntity> audios) async {
     final existingAudioIds = audios.map((audio) => audio.id).toSet();
 

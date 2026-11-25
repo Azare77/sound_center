@@ -73,5 +73,7 @@ abstract class AudioRepository {
 
   Future<Lyrics?> getCachedLyrics(int audioId);
 
+  Future<void> deleteCachedLyrics(int audioId);
+
   Future<void> cleanupLyrics(List<AudioEntity> audios);
 }

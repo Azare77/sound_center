@@ -271,6 +271,8 @@ class _MetadataDialogState extends State<MetadataDialog> {
 
       LocalPlayerRepositoryImp().setMetadata(updatedAudio);
 
+      repo.deleteCachedLyrics(audio.id);
+
       if (!mounted) return;
       final textStyle = ThemeManager.getThemeData(
         ThemeManager.current,
